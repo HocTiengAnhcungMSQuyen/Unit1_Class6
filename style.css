@@ -1,0 +1,241 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+    padding: 15px;
+}
+
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* Khung chính chứa toàn bộ ứng dụng */
+.container {
+    max-width: 700px;
+    width: 100%;
+    background-color: #ffd3de;
+    backdrop-filter: blur(8px);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+h1 {
+    color: #1E3A5F;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+/* Lưới chọn Lớp và chọn Unit */
+.grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+#grade-view {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 500px;
+    margin: 20px auto 0 auto;
+}
+
+#unit-view {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Căn giữa Unit 9 và Unit 10 khi có 10 Unit */
+#unit-view .btn:nth-child(4n + 1):nth-last-child(2) {
+    grid-column-start: 2;
+}
+
+/* Nút bấm chọn Lớp / Unit */
+.btn {
+    background-color: #f07979;
+    color: #FFFFFF;
+    border: none;
+    padding: 16px 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+.btn:hover:not(:disabled) {
+    background-color: #2ECC71;
+    transform: translateY(-2px);
+}
+
+.back-btn {
+    background-color: #000;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+}
+
+.back-btn:hover {
+    background-color: #333;
+}
+
+/* --- GIAO DIỆN FLASHCARD --- */
+.flashcard-box {
+    text-align: left;
+}
+
+.topic-header {
+    font-size: 2rem;
+    color: #8a3b83;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.left-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.right-col {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 15px;
+}
+
+.word-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    padding: 8px 12px;
+    border-radius: 15px;
+}
+
+.word-group:hover {
+    transform: scale(1.02);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.main-word {
+    font-size: 3rem;
+    color: #e25319;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.speaker-icon {
+    font-size: 2.2rem;
+    color: #e25319;
+    opacity: 0.8;
+}
+
+.meaning-text {
+    font-size: 1.8rem;
+    color: #e25319;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.vocab-image {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 20px;
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 35px;
+    border-top: 1px solid rgba(138, 59, 131, 0.2);
+    padding-top: 20px;
+}
+
+.nav-btn {
+    background-color: #8a3b83;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background-color: #6a2a65;
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.counter {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #8a3b83;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Đáp ứng màn hình nhỏ */
+@media (max-width: 650px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .main-word { font-size: 2.2rem; }
+    .meaning-text { font-size: 1.4rem; }
+    #unit-view { grid-template-columns: repeat(2, 1fr); }
+}
+/* Thêm style cho phần hiển thị phiên âm */
+.pronunciation-text {
+    font-size: 1.4rem;
+    color: #6a2a65;
+    font-style: italic;
+    font-weight: 600;
+    margin-top: 2px;
+    margin-bottom: 10px;
+}
